@@ -26,7 +26,14 @@ export const metadata: Metadata = {
   },
   description:
     "Professional Physiotherapy, Rehabilitation & Home Visit Services in Raipur. Better Movement. Better Recovery. Better Life.",
-  metadataBase: new URL("https://skydroller.github.io/best-physiotherapy"),
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ||
+      (process.env.VERCEL_PROJECT_PRODUCTION_URL
+        ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+        : process.env.VERCEL_URL
+          ? `https://${process.env.VERCEL_URL}`
+          : "https://best-physiotherapy.vercel.app"),
+  ),
   openGraph: {
     title: site.name,
     description: site.tagline,
